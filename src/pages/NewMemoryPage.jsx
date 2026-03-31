@@ -1,6 +1,7 @@
 import { useNavigate } from 'react-router-dom';
 import MemoryForm from '../components/MemoryForm';
 import { useAuth } from '../context/AuthContext';
+import { buildApiUrl } from '../utils/api';
 
 export default function NewMemoryPage() {
   const navigate = useNavigate();
@@ -17,7 +18,7 @@ export default function NewMemoryPage() {
 
     const memory = await new Promise((resolve, reject) => {
       const xhr = new XMLHttpRequest();
-      xhr.open('POST', '/api/memories');
+      xhr.open('POST', buildApiUrl('/api/memories'));
       if (token) xhr.setRequestHeader('Authorization', `Bearer ${token}`);
 
       xhr.upload.onprogress = (progressEvent) => {

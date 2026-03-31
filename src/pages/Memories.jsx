@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { SkeletonPage } from '../components/UI';
+import { buildApiUrl } from '../utils/api';
 
 async function safeJson(res) {
   const text = await res.text();
@@ -30,7 +31,7 @@ function CommentSection({ memoryId, token, userId }) {
   const [submitting, setSubmitting] = useState(false);
 
   useEffect(() => {
-    fetch(`/api/comments/memory/${memoryId}`, {
+    fetch(buildApiUrl(`/api/comments/memory/${memoryId}`), {
       headers: { Authorization: `Bearer ${token}` },
     })
       .then((res) => res.text())
@@ -46,7 +47,7 @@ function CommentSection({ memoryId, token, userId }) {
     if (!text.trim() || submitting) return;
     setSubmitting(true);
     try {
-      const res = await fetch(`/api/comments/memory/${memoryId}`, {
+      const res = await fetch(buildApiUrl(`/api/comments/memory/${memoryId}`), {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -68,7 +69,7 @@ function CommentSection({ memoryId, token, userId }) {
 
   const handleDelete = async (commentId) => {
     try {
-      const res = await fetch(`/api/comments/${commentId}`, {
+      const res = await fetch(buildApiUrl(`/api/comments/${commentId}`), {
         method: 'DELETE',
         headers: { Authorization: `Bearer ${token}` },
       });
@@ -390,7 +391,7 @@ function UploadModal({ open, onClose, onUploaded }) {
 
   useEffect(() => {
     if (!open) return;
-    fetch('/api/categories', {
+    fetch(buildApiUrl('/api/categories'), {
       headers: { Authorization: `Bearer ${token}` },
     })
       .then((res) => res.text())
@@ -445,7 +446,7 @@ function UploadModal({ open, onClose, onUploaded }) {
 
     try {
       const xhr = new XMLHttpRequest();
-      xhr.open('POST', '/api/memories');
+      xhr.open('POST', buildApiUrl('/api/memories'));
       xhr.setRequestHeader('Authorization', `Bearer ${token}`);
 
       xhr.upload.onprogress = (e) => {
@@ -687,7 +688,7 @@ export default function Memories() {
   const fetchMemories = useCallback(async () => {
     try {
       const query = filterCategory ? `?categoryId=${filterCategory}` : '';
-      const res = await fetch(`/api/memories${query}`, {
+      const res = await fetch(buildApiUrl(`/api/memories${query}`), {
         headers: { Authorization: `Bearer ${token}` },
       });
       const data = await safeJson(res);
@@ -698,7 +699,7 @@ export default function Memories() {
   }, [token, filterCategory]);
 
   useEffect(() => {
-    fetch('/api/categories', {
+    fetch(buildApiUrl('/api/categories'), {
       headers: { Authorization: `Bearer ${token}` },
     })
       .then((res) => res.text())
@@ -718,7 +719,7 @@ export default function Memories() {
 
   const handleDelete = async (id) => {
     try {
-      const res = await fetch(`/api/memories/${id}`, {
+      const res = await fetch(buildApiUrl(`/api/memories/${id}`), {
         method: 'DELETE',
         headers: { Authorization: `Bearer ${token}` },
       });
@@ -732,7 +733,7 @@ export default function Memories() {
 
   const handleLike = async (id) => {
     try {
-      const res = await fetch(`/api/memories/${id}/like`, {
+      const res = await fetch(buildApiUrl(`/api/memories/${id}/like`), {
         method: 'POST',
         headers: { Authorization: `Bearer ${token}` },
       });
@@ -749,7 +750,7 @@ export default function Memories() {
 
   const handleReaction = async (id, type) => {
     try {
-      const res = await fetch(`/api/memories/${id}/reaction`, {
+      const res = await fetch(buildApiUrl(`/api/memories/${id}/reaction`), {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

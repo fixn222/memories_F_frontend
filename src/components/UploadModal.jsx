@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { useAuth } from '../context/AuthContext';
-import { apiFetch, getErrorMessage } from '../utils/api';
+import { apiFetch, buildApiUrl, getErrorMessage } from '../utils/api';
 import { MOODS } from '../utils/theme';
 
 export default function UploadModal({ onClose, onUploaded, open }) {
@@ -107,7 +107,7 @@ export default function UploadModal({ onClose, onUploaded, open }) {
     try {
       const request = await new Promise((resolve, reject) => {
         const xhr = new XMLHttpRequest();
-        xhr.open('POST', '/api/memories');
+        xhr.open('POST', buildApiUrl('/api/memories'));
         xhr.setRequestHeader('Authorization', `Bearer ${token}`);
 
         xhr.upload.onprogress = (progressEvent) => {

@@ -8,11 +8,11 @@ export default defineConfig({
     port: 3000,
     proxy: {
       '/api': {
-        target: 'https://memoriesfbackend-production.up.railway.app/',
+        target: 'http://localhost:5000',
         changeOrigin: true,
       },
       '/uploads': {
-        target: 'https://memoriesfbackend-production.up.railway.app/',
+        target: 'http://localhost:5000',
         changeOrigin: true,
       },
     },

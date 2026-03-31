@@ -2,6 +2,7 @@ import { useState, useEffect, useCallback, useRef } from 'react';
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import { useAuth } from '../context/AuthContext';
 import { Link } from 'react-router-dom';
+import { buildApiUrl } from '../utils/api';
 
 function MusicToggle({ playing, onToggle }) {
   return (
@@ -60,7 +61,7 @@ export default function Slideshow() {
   const hideTimerRef = useRef(null);
 
   useEffect(() => {
-    fetch('/api/memories', {
+    fetch(buildApiUrl('/api/memories'), {
       headers: { Authorization: `Bearer ${token}` },
     })
       .then((res) => res.text())

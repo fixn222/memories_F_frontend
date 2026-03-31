@@ -1,11 +1,7 @@
 import { createContext, useContext, useState, useEffect } from 'react';
+import { apiFetch } from '../utils/api';
 
 const AuthContext = createContext(null);
-
-async function safeJson(res) {
-  const text = await res.text();
-  return text ? JSON.parse(text) : {};
-}
 
 export function AuthProvider({ children }) {
   const [user, setUser] = useState(null);
@@ -14,13 +10,9 @@ export function AuthProvider({ children }) {
 
   useEffect(() => {
     if (token) {
-      fetch('/api/auth/me', {
+      apiFetch('/api/auth/me', {
         headers: { Authorization: `Bearer ${token}` },
       })
-        .then((res) => {
-          if (!res.ok) throw new Error();
-          return safeJson(res);
-        })
         .then((data) => setUser(data))
         .catch(() => {
           localStorage.removeItem('token');
@@ -33,26 +25,22 @@ export function AuthProvider({ children }) {
   }, [token]);
 
   const login = async (email, password) => {
-    const res = await fetch('/api/auth/login', {
+    const data = await apiFetch('/api/auth/login', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ email, password }),
     });
-    const data = await safeJson(res);
-    if (!res.ok) throw new Error(data.message || 'Login failed');
     localStorage.setItem('token', data.token);
     setToken(data.token);
     setUser(data.user);
   };
 
   const register = async (name, email, password) => {
-    const res = await fetch('/api/auth/register', {
+    const data = await apiFetch('/api/auth/register', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ name, email, password }),
     });
-    const data = await safeJson(res);
-    if (!res.ok) throw new Error(data.message || 'Registration failed');
     localStorage.setItem('token', data.token);
     setToken(data.token);
     setUser(data.user);
